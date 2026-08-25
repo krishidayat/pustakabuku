@@ -10,20 +10,22 @@ status: aktif
 
 Keputusan pemilik (2026-08-24): sistem Pustaka Buku (vault + gateway chat) memakai domain **ai.oikoumene.id**, subdomain dari bisnis buku oikoumene.id.
 
-## Arsitektur Terpilih
+## Arsitektur Terpilih *(revisi 2026-08-25)*
 
-Cloudflare Tunnel (cloudflared) — alasan:
-- Mesin host berada di balik NAT (publik 103.250.11.94 via gateway, lokal 10.112.231.254) → port forwarding tidak dapat diandalkan.
-- Tidak ada akses sudo → tidak bisa bind port 80/443 atau pasang nginx.
-- Tunnel hanya butuh koneksi keluar; HTTPS & sertifikat otomatis ditangani Cloudflare.
+**Server produksi: VPS 43.156.59.245 (ubuntu)** — bersama webapp MBY (`makanbarengyesus.web.id`, Next.js :3000/:3001).
 
 ```
-[WA/TG/Discord] → webhook https://ai.oikoumene.id/*
-                     ↓ (Cloudflare Edge)
-                  cloudflared tunnel (proses user)
-                     ↓ localhost:8787
-                  gateway bot → opencode run --dir otak-buku/
+[WA/TG/Discord] [WebUI]
+        ↓ https://ai.oikoumene.id (Cloudflare Edge)
+   cloudflared tunnel  ← systemd: pustakabuku-tunnel
+        ↓ localhost:8787
+   gateway/server.py    ← systemd: pustakabuku-gateway
+   telegram_bot.py      ← systemd: pustakabuku-bot
+        ↓
+   ~/otak-buku (vault produksi)
 ```
+
+Semua layanan `Restart=always` + autostart saat reboot. Evonic sudah dihapus dari VPS (2026-08-25). Mesin laptop = cadangan/referensi (sinkron via GitHub krishidayat/pustakabuku).
 
 ## Peta Endpoint (rencana)
 

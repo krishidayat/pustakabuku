@@ -77,6 +77,16 @@ Kronologi append-only. Entri baru ditambahkan di bawah.
 - `wiki/konsep/peta-jalan.md`: rancangan pengembangan 5 fase dengan checklist hidup.
 - Kredensial WebUI diganti ke pustakabuku (permintaan pemilik).
 
+## [2026-08-25] migrasi | Pustaka Buku pindah ke VPS 43.156.59.245
+
+- Evonic dihapus dari VPS (service + folder; backup dibatalkan pemilik karena kosong).
+- Vault ditransfer ke `/home/ubuntu/otak-buku`; dependensi terpasang (edge-tts, markdown, pillow, ffmpeg, font DejaVu, cloudflared).
+- 3 service systemd aktif + enable: pustakabuku-gateway/-bot/-tunnel (Restart=always).
+- Tunnel & bot dipindah dari laptop; layanan lokal dimatikan setelah verifikasi.
+- Terverifikasi publik: /health ok, /diagram 200, bot polling dari VPS.
+- Repo GitHub krishidayat/pustakabuku = referensi/backup; laptop = salinan dingin.
+- Menunggu: sinkronisasi draft MBY dari webapp kolaborasi → raw/naskah/.
+
 ## [2026-08-25] init | Pustaka Penulis Rohani (4 entri)
 
 - Dibuat 4 halaman overview di `wiki/karya/`:
