@@ -1,0 +1,6 @@
+{
+  "telegram_token": "ISI_TOKEN_BOT_DISINI",
+  "owner_id": null,
+  "owner_username": null,
+  "basic_auth": { "user": "ISI_USER", "password": "ISI_PASSWORD" }
+}

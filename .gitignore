@@ -1,0 +1,7 @@
+gateway/config.json
+output/
+__pycache__/
+*.pyc
+*.mp3
+*.mp4
+.DS_Store
